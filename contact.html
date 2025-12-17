@@ -1,36 +1,61 @@
-<!-- Same header and navigation as other pages -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BookHub - Buy & Sell Books</title>
+    <title>Contact Us - BookHub</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <!-- Navigation -->
     <header>
         <nav>
             <a href="index.html" class="logo">Book<span>Hub</span></a>
             <ul class="nav-links">
-                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="index.html">Home</a></li>
                 <li><a href="books.html">Browse Books</a></li>
                 <li><a href="sell.html">Sell Books</a></li>
                 <li><a href="about.html">About Us</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
             </ul>
+            <button id="cartButton" class="cart-btn">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </button>
         </nav>
     </header>
 
-    <!-- Same header and navigation as other pages -->
     <main>
-        <h1>Contact Us</h1>
-        <!-- In contact.html, add this form: -->
+        <h1 style="color: #2c3e50; margin-bottom: 1rem;">Contact Us</h1>
+        <p style="margin-bottom: 2rem;">Have questions or need assistance? We're here to help! Reach out to us using any of the methods below.</p>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+            <div style="background: white; padding: 2rem; border-radius: 10px; text-align: center;">
+                <i class="fas fa-map-marker-alt" style="font-size: 2.5rem; color: #3498db; margin-bottom: 1rem;"></i>
+                <h3>Visit Us</h3>
+                <p>123 Book Street</p>
+                <p>Reading City, RC 12345</p>
+            </div>
+            
+            <div style="background: white; padding: 2rem; border-radius: 10px; text-align: center;">
+                <i class="fas fa-phone" style="font-size: 2.5rem; color: #3498db; margin-bottom: 1rem;"></i>
+                <h3>Call Us</h3>
+                <p>(123) 456-7890</p>
+                <p>Mon-Fri: 9AM-6PM</p>
+            </div>
+            
+            <div style="background: white; padding: 2rem; border-radius: 10px; text-align: center;">
+                <i class="fas fa-envelope" style="font-size: 2.5rem; color: #3498db; margin-bottom: 1rem;"></i>
+                <h3>Email Us</h3>
+                <p>info@bookhub.com</p>
+                <p>support@bookhub.com</p>
+            </div>
+        </div>
+        
         <div class="form-container">
             <form id="contactForm">
                 <div class="form-group">
-                    <label for="name">Your Name *</label>
+                    <label for="name">Full Name *</label>
                     <input type="text" id="name" required>
                 </div>
                 
@@ -40,8 +65,15 @@
                 </div>
                 
                 <div class="form-group">
-                    <label for="subject">Subject</label>
-                    <input type="text" id="subject">
+                    <label for="subject">Subject *</label>
+                    <select id="subject" required>
+                        <option value="">Select a subject</option>
+                        <option value="general">General Inquiry</option>
+                        <option value="support">Technical Support</option>
+                        <option value="selling">Selling Questions</option>
+                        <option value="order">Order Issues</option>
+                        <option value="other">Other</option>
+                    </select>
                 </div>
                 
                 <div class="form-group">
@@ -52,11 +84,52 @@
                 <button type="submit" class="btn" style="width: 100%;">Send Message</button>
             </form>
         </div>
+        
+        <!-- FAQ Section -->
+        <div style="background: white; padding: 2rem; border-radius: 10px; margin-top: 3rem;">
+            <h2 style="color: #2c3e50; margin-bottom: 1rem;">Frequently Asked Questions</h2>
+            
+            <div style="margin-top: 1.5rem;">
+                <div style="padding: 1rem 0; border-bottom: 1px solid #eee;">
+                    <h4 style="color: #2c3e50;">How do I sell my books?</h4>
+                    <p style="margin-top: 0.5rem;">Simply go to the <a href="sell.html">Sell Books</a> page, fill out the form with your book details, and submit. We'll review and list your book within 24 hours.</p>
+                </div>
+                
+                <div style="padding: 1rem 0; border-bottom: 1px solid #eee;">
+                    <h4 style="color: #2c3e50;">When will I receive payment for sold books?</h4>
+                    <p style="margin-top: 0.5rem;">Payments are processed within 3 business days after the buyer confirms receipt of the book.</p>
+                </div>
+                
+                <div style="padding: 1rem 0; border-bottom: 1px solid #eee;">
+                    <h4 style="color: #2c3e50;">What is your return policy?</h4>
+                    <p style="margin-top: 0.5rem;">We offer a 14-day return policy for books that are damaged or not as described. Please contact us within 3 days of receipt.</p>
+                </div>
+            </div>
+        </div>
     </main>
 
-    <!-- Same footer as other pages -->
-    <!-- Footer -->
+    <!-- Cart Modal and Overlay (same as index.html) -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button id="closeCart" style="background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer;">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be populated here -->
+        </div>
+        <div class="cart-total">
+            <h4>Total: $<span id="cartTotal">0.00</span></h4>
+            <button id="checkoutBtn" class="btn" style="width: 100%; margin-top: 1rem;">Checkout</button>
+        </div>
+    </div>
+    
+    <div class="overlay" id="overlay"></div>
+    <div class="message" id="message"></div>
+
     <footer>
+        <!-- Same footer as index.html -->
         <div class="footer-content">
             <div class="footer-section">
                 <h3>BookHub</h3>
@@ -83,6 +156,7 @@
             <p>&copy; 2024 BookHub. All rights reserved.</p>
         </div>
     </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
-

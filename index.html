@@ -19,6 +19,10 @@
                 <li><a href="about.html">About Us</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
+            <button id="cartButton" class="cart-btn">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </button>
         </nav>
     </header>
 
@@ -35,39 +39,8 @@
         <!-- Featured Books -->
         <section class="featured">
             <h2 style="text-align: center; margin-bottom: 2rem; color: #2c3e50;">Featured Books</h2>
-            <div class="book-grid">
-                <!-- Book 1 -->
-                <div class="book-card">
-                    <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400" alt="Book Cover" class="book-img">
-                    <div class="book-info">
-                        <h3>The Great Gatsby</h3>
-                        <p class="author">F. Scott Fitzgerald</p>
-                        <p class="price">$12.99</p>
-                        <a href="#" class="btn">Add to Cart</a>
-                    </div>
-                </div>
-                
-                <!-- Book 2 -->
-                <div class="book-card">
-                    <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w-400" alt="Book Cover" class="book-img">
-                    <div class="book-info">
-                        <h3>To Kill a Mockingbird</h3>
-                        <p class="author">Harper Lee</p>
-                        <p class="price">$10.99</p>
-                        <a href="#" class="btn">Add to Cart</a>
-                    </div>
-                </div>
-                
-                <!-- Book 3 -->
-                <div class="book-card">
-                    <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=400" alt="Book Cover" class="book-img">
-                    <div class="book-info">
-                        <h3>1984</h3>
-                        <p class="author">George Orwell</p>
-                        <p class="price">$11.99</p>
-                        <a href="#" class="btn">Add to Cart</a>
-                    </div>
-                </div>
+            <div id="featuredBooks" class="book-grid">
+                <!-- JavaScript will populate this -->
             </div>
         </section>
 
@@ -79,20 +52,46 @@
                     <i class="fas fa-search" style="font-size: 2.5rem; color: #3498db; margin-bottom: 1rem;"></i>
                     <h3>Browse Books</h3>
                     <p>Find books from various categories and genres</p>
+                    <a href="books.html" class="btn" style="margin-top: 1rem; display: inline-block;">Browse Now</a>
                 </div>
                 <div style="padding: 2rem; background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
                     <i class="fas fa-shopping-cart" style="font-size: 2.5rem; color: #3498db; margin-bottom: 1rem;"></i>
                     <h3>Buy Books</h3>
                     <p>Purchase books at affordable prices</p>
+                    <a href="books.html" class="btn" style="margin-top: 1rem; display: inline-block;">Shop Now</a>
                 </div>
                 <div style="padding: 2rem; background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
                     <i class="fas fa-book" style="font-size: 2.5rem; color: #3498db; margin-bottom: 1rem;"></i>
                     <h3>Sell Books</h3>
                     <p>List your pre-loved books for sale</p>
+                    <a href="sell.html" class="btn" style="margin-top: 1rem; display: inline-block;">Sell Now</a>
                 </div>
             </div>
         </section>
     </main>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button id="closeCart" style="background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer;">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be populated here -->
+        </div>
+        <div class="cart-total">
+            <h4>Total: $<span id="cartTotal">0.00</span></h4>
+            <button id="checkoutBtn" class="btn" style="width: 100%; margin-top: 1rem;">Checkout</button>
+        </div>
+    </div>
+    
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+    
+    <!-- Message -->
+    <div class="message" id="message"></div>
 
     <!-- Footer -->
     <footer>
@@ -122,5 +121,30 @@
             <p>&copy; 2024 BookHub. All rights reserved.</p>
         </div>
     </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Populate featured books on home page
+        document.addEventListener('DOMContentLoaded', function() {
+            const featuredBooks = document.getElementById('featuredBooks');
+            if (featuredBooks) {
+                // Show first 3 books as featured
+                const featured = books.slice(0, 3);
+                featuredBooks.innerHTML = featured.map(book => `
+                    <div class="book-card">
+                        <img src="${book.image}" alt="${book.title}" class="book-img">
+                        <div class="book-info">
+                            <h3>${book.title}</h3>
+                            <p class="author">${book.author}</p>
+                            <p class="price">$${book.price.toFixed(2)}</p>
+                            <button onclick="cart.addItem(${JSON.stringify(book).replace(/"/g, '&quot;')})" class="btn">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        });
+    </script>
 </body>
 </html>
