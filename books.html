@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Books - BookHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Book<span>Hub</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="books.html" class="active">Browse Books</a></li>
+                <li><a href="sell.html">Sell Books</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1 style="color: #2c3e50; margin-bottom: 1rem;">Browse Books</h1>
+        
+        <!-- Search and Filter -->
+        <div style="background: white; padding: 2rem; border-radius: 10px; margin-bottom: 2rem;">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <input type="text" placeholder="Search books..." style="flex: 1; padding: 0.8rem; border: 1px solid #ddd; border-radius: 5px;">
+                <select style="padding: 0.8rem; border: 1px solid #ddd; border-radius: 5px;">
+                    <option>All Categories</option>
+                    <option>Fiction</option>
+                    <option>Non-Fiction</option>
+                    <option>Science</option>
+                    <option>Biography</option>
+                </select>
+                <select style="padding: 0.8rem; border: 1px solid #ddd; border-radius: 5px;">
+                    <option>Price: Low to High</option>
+                    <option>Price: High to Low</option>
+                    <option>Newest First</option>
+                </select>
+                <button class="btn">Search</button>
+            </div>
+        </div>
+
+        <!-- Book Listing -->
+        <div class="book-grid">
+            <!-- Repeat this book-card block for more books -->
+            <div class="book-card">
+                <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400" alt="Book Cover" class="book-img">
+                <div class="book-info">
+                    <h3>The Great Gatsby</h3>
+                    <p class="author">F. Scott Fitzgerald</p>
+                    <p class="category" style="color: #666; font-size: 0.9rem;">Fiction</p>
+                    <p class="price">$12.99</p>
+                    <p class="condition" style="font-size: 0.9rem; color: #27ae60;">Condition: Like New</p>
+                    <a href="#" class="btn">Add to Cart</a>
+                </div>
+            </div>
+            
+            <!-- Add more book cards here -->
+            <div class="book-card">
+                <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400" alt="Book Cover" class="book-img">
+                <div class="book-info">
+                    <h3>To Kill a Mockingbird</h3>
+                    <p class="author">Harper Lee</p>
+                    <p class="category" style="color: #666; font-size: 0.9rem;">Fiction</p>
+                    <p class="price">$10.99</p>
+                    <p class="condition" style="font-size: 0.9rem; color: #f39c12;">Condition: Good</p>
+                    <a href="#" class="btn">Add to Cart</a>
+                </div>
+            </div>
+            
+            <div class="book-card">
+                <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=400" alt="Book Cover" class="book-img">
+                <div class="book-info">
+                    <h3>1984</h3>
+                    <p class="author">George Orwell</p>
+                    <p class="category" style="color: #666; font-size: 0.9rem;">Fiction</p>
+                    <p class="price">$11.99</p>
+                    <p class="condition" style="font-size: 0.9rem; color: #27ae60;">Condition: Like New</p>
+                    <a href="#" class="btn">Add to Cart</a>
+                </div>
+            </div>
+            
+            <!-- Add more books as needed -->
+        </div>
+
+        <!-- Pagination -->
+        <div style="text-align: center; margin-top: 3rem;">
+            <button class="btn" style="margin-right: 0.5rem;">Previous</button>
+            <span style="padding: 0.5rem 1rem; background: #3498db; color: white; border-radius: 5px;">1</span>
+            <button class="btn" style="margin-left: 0.5rem;">Next</button>
+        </div>
+    </main>
+
+    <footer>
+        <!-- Same footer as index.html -->
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>BookHub</h3>
+                <p>Your one-stop destination for buying and selling books. Join our community of readers today!</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="books.html">Browse Books</a></li>
+                    <li><a href="sell.html">Sell Books</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Book Street, City</p>
+                <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+                <p><i class="fas fa-envelope"></i> info@bookhub.com</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 BookHub. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

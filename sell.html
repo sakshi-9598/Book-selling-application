@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sell Your Books - BookHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Book<span>Hub</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="books.html">Browse Books</a></li>
+                <li><a href="sell.html" class="active">Sell Books</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1 style="color: #2c3e50; margin-bottom: 1rem;">Sell Your Books</h1>
+        <p style="margin-bottom: 2rem;">Fill out the form below to list your books for sale. We'll review your submission and get back to you within 24 hours.</p>
+
+        <div class="form-container">
+            <form id="sellForm">
+                <div class="form-group">
+                    <label for="bookTitle">Book Title *</label>
+                    <input type="text" id="bookTitle" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="author">Author *</label>
+                    <input type="text" id="author" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="isbn">ISBN Number</label>
+                    <input type="text" id="isbn">
+                </div>
+                
+                <div class="form-group">
+                    <label for="category">Category *</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="fiction">Fiction</option>
+                        <option value="non-fiction">Non-Fiction</option>
+                        <option value="science">Science</option>
+                        <option value="biography">Biography</option>
+                        <option value="children">Children's Books</option>
+                        <option value="textbooks">Textbooks</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="condition">Condition *</label>
+                    <select id="condition" required>
+                        <option value="">Select Condition</option>
+                        <option value="new">Brand New</option>
+                        <option value="like-new">Like New</option>
+                        <option value="good">Good</option>
+                        <option value="fair">Fair</option>
+                        <option value="poor">Poor</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="price">Price ($) *</label>
+                    <input type="number" id="price" min="1" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Description *</label>
+                    <textarea id="description" required placeholder="Describe your book, including any notes about its condition..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="photos">Upload Photos (max 3)</label>
+                    <input type="file" id="photos" multiple accept="image/*">
+                </div>
+                
+                <div class="form-group">
+                    <label for="sellerName">Your Name *</label>
+                    <input type="text" id="sellerName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone">
+                </div>
+                
+                <button type="submit" class="btn" style="width: 100%;">Submit Listing</button>
+            </form>
+        </div>
+
+        <!-- Selling Guidelines -->
+        <div style="background: white; padding: 2rem; border-radius: 10px; margin-top: 3rem;">
+            <h2 style="color: #2c3e50; margin-bottom: 1rem;">Selling Guidelines</h2>
+            <ul style="list-style: none;">
+                <li style="margin-bottom: 0.5rem;"><i class="fas fa-check-circle" style="color: #27ae60;"></i> Books must be in readable condition</li>
+                <li style="margin-bottom: 0.5rem;"><i class="fas fa-check-circle" style="color: #27ae60;"></i> Provide accurate descriptions and photos</li>
+                <li style="margin-bottom: 0.5rem;"><i class="fas fa-check-circle" style="color: #27ae60;"></i> Price your books competitively</li>
+                <li style="margin-bottom: 0.5rem;"><i class="fas fa-check-circle" style="color: #27ae60;"></i> We take 10% commission on successful sales</li>
+                <li><i class="fas fa-check-circle" style="color: #27ae60;"></i> Payments are processed within 3 business days after delivery</li>
+            </ul>
+        </div>
+    </main>
+
+    <footer>
+        <!-- Same footer as index.html -->
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>BookHub</h3>
+                <p>Your one-stop destination for buying and selling books. Join our community of readers today!</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="books.html">Browse Books</a></li>
+                    <li><a href="sell.html">Sell Books</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Book Street, City</p>
+                <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+                <p><i class="fas fa-envelope"></i> info@bookhub.com</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 BookHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('sellForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you! Your book listing has been submitted. We will review it and contact you soon.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
